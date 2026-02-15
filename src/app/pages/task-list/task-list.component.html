@@ -1,0 +1,90 @@
+<div class="container">
+  <header class="page-header">
+    <div class="page-header__content">
+      <h1 class="page-title">Minhas Tarefas</h1>
+      <p class="page-subtitle">Gerencie suas tarefas de forma organizada</p>
+    </div>
+    <button class="btn btn-primary btn--icon" (click)="goToNewTask()">
+      <span class="btn-icon">+</span>
+      Nova tarefa
+    </button>
+  </header>
+
+  <div *ngIf="successMessage" class="alert alert--success" role="status">
+    <span class="alert-icon">✓</span>
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert--error" role="alert">
+    <span class="alert-icon">!</span>
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading skeleton -->
+  <div *ngIf="loading" class="task-skeleton">
+    <div *ngFor="let i of [1,2,3]" class="card card--skeleton">
+      <div class="skeleton-line skeleton-title"></div>
+      <div class="skeleton-line skeleton-text"></div>
+      <div class="skeleton-line skeleton-date"></div>
+      <div class="skeleton-actions">
+        <div class="skeleton-btn"></div>
+        <div class="skeleton-btn"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading && tasks.length === 0" class="empty-state">
+    <div class="empty-state__icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+        <rect x="9" y="3" width="6" height="4" rx="2"/>
+        <path d="M9 12h6"/>
+        <path d="M9 16h6"/>
+      </svg>
+    </div>
+    <h2 class="empty-state__title">Nenhuma tarefa ainda</h2>
+    <p class="empty-state__text">Comece criando sua primeira tarefa para organizar seu dia.</p>
+    <button class="btn btn-primary" (click)="goToNewTask()">
+      <span class="btn-icon">+</span>
+      Criar primeira tarefa
+    </button>
+  </div>
+
+  <!-- Task list -->
+  <div *ngIf="!loading && tasks.length > 0" class="task-list">
+    <div class="task-stats">
+      <span class="task-count">{{ tasks.length }} {{ tasks.length === 1 ? 'tarefa' : 'tarefas' }}</span>
+    </div>
+    <div *ngFor="let task of tasks; trackBy: trackByTaskId" class="card task-card">
+      <div class="task-card__header">
+        <h3 class="task-card__title">{{ task.title }}</h3>
+        <span [class]="'badge ' + getStatusClass(task.status)">{{ getStatusLabel(task.status) }}</span>
+      </div>
+      <p *ngIf="task.description" class="task-card__description">{{ task.description }}</p>
+      <div class="task-card__meta">
+        <span class="task-card__date">
+          <span class="meta-icon">📅</span>
+          {{ formatDate(task.createdAt) }}
+        </span>
+      </div>
+      <div class="task-card__actions">
+        <button
+          *ngIf="getNextStatus(task.status)"
+          class="btn btn-success btn--sm"
+          (click)="updateStatus(task, getNextStatus(task.status)!)"
+          [attr.aria-label]="'Avançar status da tarefa ' + task.title">
+          <span class="btn-icon">→</span>
+          Avançar
+        </button>
+        <button
+          class="btn btn-ghost btn--sm btn--danger"
+          (click)="deleteTask(task)"
+          [attr.aria-label]="'Excluir tarefa ' + task.title">
+          <span class="btn-icon">🗑</span>
+          Excluir
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

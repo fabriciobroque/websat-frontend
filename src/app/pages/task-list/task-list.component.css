@@ -1,0 +1,238 @@
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .page-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.page-header__content {
+  flex: 1;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-neutral-900);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.page-subtitle {
+  margin: var(--space-1) 0 0;
+  font-size: 0.95rem;
+  color: var(--color-neutral-500);
+}
+
+.btn--icon {
+  padding: var(--space-3) var(--space-5);
+  font-size: 15px;
+}
+
+.btn-icon {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+/* Alert */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  font-size: 14px;
+}
+
+.alert--error {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.alert--success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* Skeleton loading */
+.task-skeleton {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.card--skeleton {
+  pointer-events: none;
+}
+
+.skeleton-line {
+  height: 16px;
+  background: linear-gradient(90deg, var(--color-neutral-200) 25%, var(--color-neutral-100) 50%, var(--color-neutral-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-title {
+  width: 60%;
+  margin-bottom: var(--space-3);
+}
+
+.skeleton-text {
+  width: 100%;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-date {
+  width: 40%;
+  margin-bottom: var(--space-4);
+}
+
+.skeleton-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.skeleton-btn {
+  width: 80px;
+  height: 36px;
+  background: linear-gradient(90deg, var(--color-neutral-200) 25%, var(--color-neutral-100) 50%, var(--color-neutral-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: var(--space-12) var(--space-6);
+  animation: fadeIn 0.4s ease;
+}
+
+.empty-state__icon {
+  color: var(--color-neutral-300);
+  margin-bottom: var(--space-5);
+}
+
+.empty-state__icon svg {
+  display: inline-block;
+}
+
+.empty-state__title {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+}
+
+.empty-state__text {
+  margin: 0 0 var(--space-6);
+  color: var(--color-neutral-500);
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Task list */
+.task-list {
+  animation: fadeIn 0.3s ease;
+}
+
+.task-stats {
+  margin-bottom: var(--space-4);
+}
+
+.task-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-neutral-500);
+}
+
+/* Task card */
+.task-card {
+  position: relative;
+}
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.task-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-neutral-900);
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-card__description {
+  color: var(--color-neutral-600);
+  margin: 0 0 var(--space-3);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.task-card__meta {
+  margin-bottom: var(--space-4);
+}
+
+.task-card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--color-neutral-500);
+}
+
+.meta-icon {
+  font-size: 14px;
+}
+
+.task-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-neutral-100);
+}
+
+.btn--sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: 13px;
+}
+
+.btn--danger:hover {
+  background: var(--color-danger-light) !important;
+  color: var(--color-danger) !important;
+}
